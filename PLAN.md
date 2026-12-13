@@ -404,7 +404,8 @@ Use:
 * TypeScript with strict type checking.
 * Expo Router.
 * Material UI (MUI) for web-specific presentation.
-* TanStack Query for asynchronous server state, unless a clearly superior equivalent is justified.
+* Redux Toolkit for shared client state.
+* RTK Query for server-state queries, mutations, caching and invalidation.
 
 ### 13. Backend
 
@@ -477,8 +478,9 @@ Share wherever practical:
 * Supabase queries.
 * Domain logic.
 * React hooks.
-* Query keys.
-* Cache invalidation.
+* Redux store configuration.
+* RTK Query endpoints and generated hooks.
+* Cache tags and invalidation rules.
 * Feed pagination.
 * Playlist operations.
 * Video-open tracking.
@@ -2213,7 +2215,7 @@ Use:
 * Efficient image loading.
 * Stable keys.
 * Lazy-loaded browser thumbnails.
-* Appropriate query caching.
+* RTK Query caching and tag-based invalidation.
 * Cursor pagination.
 * Optimistic user-state mutations.
 * Selective query invalidation.
@@ -2548,6 +2550,7 @@ Do not promise distribution without the necessary credentials and enrollment.
 * Configure strict TypeScript.
 * Establish project directories.
 * Establish shared logic architecture.
+* Set up the shared Redux Toolkit store and RTK Query.
 * Establish native and web presentation separation.
 * Integrate Material UI for web.
 * Establish native navigation.
@@ -2817,9 +2820,10 @@ Material UI
 
 * https://mui.com/material-ui/
 
-TanStack Query
+Redux Toolkit and RTK Query
 
-* https://tanstack.com/query/latest
+* https://redux-toolkit.js.org/
+* https://redux-toolkit.js.org/rtk-query/overview
 
 YouTube
 
