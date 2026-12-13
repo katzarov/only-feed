@@ -1,6 +1,6 @@
-PROJECT HANDOFF — Personalized YouTube Feed Application
+# PROJECT HANDOFF — Personalized YouTube Feed Application
 
-1. Your role and working environment
+### 1. Your role and working environment
 
 You are my principal software engineer, technical architect and development partner.
 
@@ -44,11 +44,11 @@ Keep these documents synchronized with the implementation.
 
 Do not require me to repeatedly explain requirements that have already been documented.
 
-⸻
+---
 
-PART I — PRODUCT VISION
+## PART I — PRODUCT VISION
 
-2. Application purpose
+### 2. Application purpose
 
 Build a personalized YouTube content discovery and video organization application.
 
@@ -84,11 +84,11 @@ Core principles
 
 Initially, the application will primarily be for personal use, but its architecture must support multiple users from day one.
 
-⸻
+---
 
-PART II — AUTOMATIC YOUTUBE PLAYLIST DISCOVERY
+## PART II — AUTOMATIC YOUTUBE PLAYLIST DISCOVERY
 
-3. Critical product decision: YouTube manages the source playlists
+### 3. Critical product decision: YouTube manages the source playlists
 
 This is a fundamental requirement.
 
@@ -128,17 +128,18 @@ When the application discovers a matching playlist, it must automatically create
 
 Examples:
 
-YouTube playlist	Application category
-Feed: Technology	Technology
-Feed: Programming	Programming
-Feed: Business	Business
-Feed: Finance	Finance
+| YouTube playlist | Application category |
+| --- | --- |
+| Feed: Technology | Technology |
+| Feed: Programming | Programming |
+| Feed: Business | Business |
+| Feed: Finance | Finance |
 
 Remove the configured prefix and surrounding whitespace when deriving the category’s display name.
 
 The user must not be required to manually create or register these categories.
 
-4. Prefix configuration
+### 4. Prefix configuration
 
 The playlist discovery prefix should be configurable per associated YouTube identity.
 
@@ -171,7 +172,7 @@ Changing the prefix should trigger a new discovery synchronization.
 
 Do not destructively modify the current feed configuration until the new discovery operation completes successfully.
 
-5. Public versus unlisted playlists
+### 5. Public versus unlisted playlists
 
 Automatic discovery must use the official YouTube Data API.
 
@@ -200,7 +201,7 @@ Document the exact behavior in Settings.
 
 Do not introduce Google OAuth merely to enable automatic discovery of public playlists.
 
-6. YouTube is the source of truth
+### 6. YouTube is the source of truth
 
 For automatically discovered source playlists, YouTube is authoritative for:
 
@@ -216,16 +217,17 @@ Users should manage automatically discovered source playlists through YouTube.
 
 Synchronization behavior
 
-Action on YouTube	Expected application behavior
-Create Feed: Technology	Automatically create Technology category
-Rename Feed: Technology to Feed: Programming	Rename the existing category
-Rename Feed: Technology to Technology	Deactivate the automatically discovered category
-Rename Technology to Feed: Technology	Discover and activate the category
-Add a video	Discover or retain its creator
-Remove a video	Reevaluate the represented channels
-Delete a source playlist	Deactivate the corresponding category
-Make a source playlist private	Handle loss of public access
-Make a source playlist unlisted	Remove it from automatic discovery unless explicitly linked
+| Action on YouTube | Expected application behavior |
+| --- | --- |
+| Create Feed: Technology | Automatically create Technology category |
+| Rename Feed: Technology to Feed: Programming | Rename the existing category |
+| Rename Feed: Technology to Technology | Deactivate the automatically discovered category |
+| Rename Technology to Feed: Technology | Discover and activate the category |
+| Add a video | Discover or retain its creator |
+| Remove a video | Reevaluate the represented channels |
+| Delete a source playlist | Deactivate the corresponding category |
+| Make a source playlist private | Handle loss of public access |
+| Make a source playlist unlisted | Remove it from automatic discovery unless explicitly linked |
 
 Use the YouTube playlist ID as the stable identifier.
 
@@ -237,11 +239,11 @@ If a playlist becomes eligible again, reuse its previous association where appro
 
 A failed or incomplete API request must not be interpreted as authoritative playlist deletion.
 
-⸻
+---
 
-PART III — CHANNEL SELECTION AND FEEDS
+## PART III — CHANNEL SELECTION AND FEEDS
 
-7. Source playlists represent channels, not videos
+### 7. Source playlists represent channels, not videos
 
 A source playlist is effectively a channel registry.
 
@@ -272,7 +274,7 @@ Channel membership rules
 * Removing a channel from one category must not remove it from other categories.
 * Channel membership must be derived from complete, successful playlist scans.
 
-8. General feed
+### 8. General feed
 
 The main Feed screen should default to an All view.
 
@@ -319,11 +321,11 @@ Feed ordering
 * Prioritize the last seven days in the initial presentation.
 * Load older videos progressively through infinite scrolling.
 
-⸻
+---
 
-PART IV — TWO DIFFERENT TYPES OF PLAYLISTS
+## PART IV — TWO DIFFERENT TYPES OF PLAYLISTS
 
-9. External YouTube source playlists
+### 9. External YouTube source playlists
 
 These playlists are created and managed on YouTube.
 
@@ -339,7 +341,7 @@ They are:
 
 Our application should not create, rename, delete or modify these YouTube playlists through the API in the initial release.
 
-10. Internal application playlists
+### 10. Internal application playlists
 
 These playlists exist entirely inside our application.
 
@@ -370,7 +372,7 @@ The user must be able to:
 
 Do not combine external source playlists and internal video playlists into a single ambiguous entity.
 
-11. Watch Later
+### 11. Watch Later
 
 Watch Later is a default internal application playlist.
 
@@ -388,11 +390,11 @@ Opening a saved video should not automatically remove it from Watch Later unless
 
 The entire feature operates independently of YouTube’s official Watch Later playlist.
 
-⸻
+---
 
-PART V — TECHNOLOGY STACK
+## PART V — TECHNOLOGY STACK
 
-12. Frontend
+### 12. Frontend
 
 Use:
 
@@ -404,7 +406,7 @@ Use:
 * Material UI (MUI) for web-specific presentation.
 * TanStack Query for asynchronous server state, unless a clearly superior equivalent is justified.
 
-13. Backend
+### 13. Backend
 
 Use:
 
@@ -417,13 +419,13 @@ Use:
 * Supabase Realtime where appropriate.
 * Supabase Queues or another durable database-backed job mechanism when justified.
 
-14. External services
+### 14. External services
 
 * YouTube Data API v3.
 * YouTube WebSub / PubSubHubbub.
 * Official YouTube application and website.
 
-15. Development infrastructure
+### 15. Development infrastructure
 
 * GitHub.
 * Codex Cloud.
@@ -439,11 +441,11 @@ Consult official documentation rather than relying on outdated examples.
 
 Commit a dependency lockfile.
 
-⸻
+---
 
-PART VI — CROSS-PLATFORM ARCHITECTURE
+## PART VI — CROSS-PLATFORM ARCHITECTURE
 
-16. Supported platforms
+### 16. Supported platforms
 
 Initial platform requirements:
 
@@ -457,7 +459,7 @@ Avoid decisions that unnecessarily prevent Android support.
 
 Cross-platform architecture is a day-one requirement.
 
-17. Shared logic and platform-specific views
+### 17. Shared logic and platform-specific views
 
 I want to reuse as much React and TypeScript code as possible.
 
@@ -562,7 +564,7 @@ The architectural objective is:
 
 Same functionality. Same data. Same business logic. Platform-appropriate presentation.
 
-18. Suggested project organization
+### 18. Suggested project organization
 
 * src/app/ — Expo Router routes and layouts.
 * src/features/auth/ — authentication and onboarding.
@@ -587,11 +589,11 @@ Same functionality. Same data. Same business logic. Platform-appropriate present
 
 Improve this structure if appropriate, without introducing unnecessary monorepo or microservice complexity.
 
-⸻
+---
 
-PART VII — AUTHENTICATION AND ACCOUNT ASSOCIATION
+## PART VII — AUTHENTICATION AND ACCOUNT ASSOCIATION
 
-19. Application authentication
+### 19. Application authentication
 
 Use Supabase Auth with passwordless email verification codes.
 
@@ -625,7 +627,7 @@ Do not unnecessarily duplicate email addresses in application tables.
 
 Create a user profile or settings table only for application-specific fields.
 
-20. Associated YouTube identities
+### 20. Associated YouTube identities
 
 I want to persistently associate my application account with my YouTube identity.
 
@@ -692,7 +694,7 @@ The application user’s email and YouTube identity are independent.
 
 Design the data model so Google OAuth can be added later without restructuring every playlist and account relationship.
 
-21. Onboarding
+### 21. Onboarding
 
 The intended onboarding flow is:
 
@@ -732,11 +734,11 @@ If no matching playlists exist:
 * Provide a manual refresh button.
 * Allow the user to continue into the application.
 
-⸻
+---
 
-PART VIII — USER EXPERIENCE
+## PART VIII — USER EXPERIENCE
 
-22. Main navigation
+### 22. Main navigation
 
 Use three primary navigation destinations:
 
@@ -750,7 +752,7 @@ On desktop web, use Material UI navigation suitable for larger screens.
 
 Do not add a separate Search tab initially.
 
-23. Feed screen
+### 23. Feed screen
 
 The Feed is the application’s primary screen.
 
@@ -808,7 +810,7 @@ Use a responsive Material UI video grid or list.
 
 Take advantage of additional desktop screen space.
 
-24. Refresh behavior
+### 24. Refresh behavior
 
 Distinguish two types of refreshing.
 
@@ -838,7 +840,7 @@ Clearly communicate whether synchronization is queued, running, completed or fai
 
 Rate-limit repeated manual synchronization requests.
 
-25. Video playback
+### 25. Video playback
 
 The application is a discovery tool, not a video player.
 
@@ -862,7 +864,7 @@ Do not interfere with YouTube advertisements, monetization, controls or existing
 
 YouTube handles playback, comments, likes and Premium functionality.
 
-26. Watched video tracking
+### 26. Watched video tracking
 
 The application maintains its own video-open history.
 
@@ -908,7 +910,7 @@ Allow an optional Mark as Unwatched action for accidental openings.
 
 Do not mark videos as watched merely because their thumbnails were displayed.
 
-27. Library screen
+### 27. Library screen
 
 The Library contains:
 
@@ -921,7 +923,7 @@ Support playlist creation, renaming, deletion, item addition, item removal and r
 
 Deleting an internal playlist must not delete unrelated playlists or shared video metadata.
 
-28. Settings screen
+### 28. Settings screen
 
 Application account
 
@@ -986,11 +988,11 @@ Privacy and information
 * Data deletion information.
 * Application version.
 
-⸻
+---
 
-PART IX — YOUTUBE DATA API
+## PART IX — YOUTUBE DATA API
 
-29. API authentication
+### 29. API authentication
 
 Use the official YouTube Data API v3.
 
@@ -1006,7 +1008,7 @@ Restrict the key to the necessary API where supported.
 
 Document quota limits and key rotation.
 
-30. Resolving YouTube identities
+### 30. Resolving YouTube identities
 
 Use channels.list with supported filters such as:
 
@@ -1020,7 +1022,7 @@ If associating an identity through a playlist URL, use playlists.list to resolve
 
 Avoid expensive search endpoints for ordinary identity resolution.
 
-31. Automatic playlist enumeration
+### 31. Automatic playlist enumeration
 
 Use playlists.list with the associated YouTube channel ID.
 
@@ -1040,7 +1042,7 @@ The API’s playlist enumeration and prefix matching must be implemented on the 
 
 The frontend should read synchronized results from Supabase.
 
-32. Discovering channels from playlist contents
+### 32. Discovering channels from playlist contents
 
 Use playlistItems.list.
 
@@ -1060,7 +1062,7 @@ When discovering creators:
 
 Do not silently remove existing relationships because a temporary failure prevented uploader resolution.
 
-33. Retrieving channel uploads
+### 33. Retrieving channel uploads
 
 Every ordinary YouTube channel has an associated uploads playlist.
 
@@ -1078,7 +1080,7 @@ Fetch only the fields needed by the application.
 
 Use bounded pagination.
 
-34. Video metadata
+### 34. Video metadata
 
 Store the minimum useful metadata:
 
@@ -1110,11 +1112,11 @@ WebSub provides basic metadata, but additional information such as duration may 
 
 Batch enrichment requests.
 
-⸻
+---
 
-PART X — WEBSUB, POLLING AND RECONCILIATION
+## PART X — WEBSUB, POLLING AND RECONCILIATION
 
-35. Synchronization architecture
+### 35. Synchronization architecture
 
 The application requires four distinct mechanisms.
 
@@ -1146,7 +1148,7 @@ Polling is required for source discovery and reliability.
 
 PostgreSQL provides the durable application data and metadata cache.
 
-36. What WebSub supports
+### 36. What WebSub supports
 
 Use the documented YouTube WebSub integration.
 
@@ -1169,7 +1171,7 @@ Therefore, poll associated YouTube accounts and matching source playlists.
 
 Do not implement undocumented playlist WebSub mechanisms.
 
-37. One WebSub subscription per unique creator
+### 37. One WebSub subscription per unique creator
 
 Register one WebSub subscription per unique tracked YouTube channel, subject to applicable policy review.
 
@@ -1187,7 +1189,7 @@ Use a configurable grace period if appropriate.
 
 Do not unsubscribe a channel still followed through another playlist or application user.
 
-38. WebSub registration
+### 38. WebSub registration
 
 Use the documented YouTube channel feed topic:
 
@@ -1209,7 +1211,7 @@ However, do not assume Google guarantees unlimited subscriptions or unrestricted
 
 Use bounded concurrency, retries and backoff.
 
-39. Supabase webhook
+### 39. Supabase webhook
 
 Implement a public Supabase Edge Function.
 
@@ -1268,7 +1270,7 @@ If using a durable event inbox or queue:
 
 Do not rely solely on volatile background tasks.
 
-40. Idempotency
+### 40. Idempotency
 
 Webhook events may be duplicated, delayed or delivered out of order.
 
@@ -1288,7 +1290,7 @@ Share ingestion logic across:
 
 Do not create separate inconsistent ingestion implementations.
 
-41. Subscription lifecycle
+### 41. Subscription lifecycle
 
 WebSub subscriptions expire.
 
@@ -1329,7 +1331,7 @@ Automatically recover expired subscriptions.
 
 A lack of notifications does not necessarily mean a subscription is broken; the channel may simply not have published anything.
 
-42. Automatic account and playlist discovery synchronization
+### 42. Automatic account and playlist discovery synchronization
 
 Suggested initial frequency:
 
@@ -1379,7 +1381,7 @@ Do not fetch contents from every playlist on the user’s YouTube account.
 
 Only fetch contents from eligible or explicitly linked source playlists.
 
-43. Initial channel backfill
+### 43. Initial channel backfill
 
 When a creator becomes newly tracked:
 
@@ -1399,7 +1401,7 @@ These are configurable defaults, not permanent constraints.
 
 Do not import every historical video from every newly tracked channel by default.
 
-44. Periodic reconciliation
+### 44. Periodic reconciliation
 
 WebSub is not a guaranteed event delivery mechanism.
 
@@ -1440,7 +1442,7 @@ Do not advance the successful watermark after a partial or failed scan.
 
 The system should automatically recover from missed notifications without requiring users to repair subscriptions manually.
 
-45. Historical backfill and infinite scrolling
+### 45. Historical backfill and infinite scrolling
 
 Normal feed requests should read Supabase.
 
@@ -1465,7 +1467,7 @@ Do not imply that incomplete historical coverage is exhaustive.
 
 Handle new videos arriving while the user is scrolling.
 
-46. API efficiency
+### 46. API efficiency
 
 Implement:
 
@@ -1489,11 +1491,11 @@ When quota is exhausted:
 
 Do not circumvent quota enforcement.
 
-⸻
+---
 
-PART XI — DATABASE ARCHITECTURE
+## PART XI — DATABASE ARCHITECTURE
 
-47. General principles
+### 47. General principles
 
 Use PostgreSQL through Supabase.
 
@@ -1517,7 +1519,7 @@ Use foreign keys, unique constraints, indexes and RLS.
 
 The following schema is a proposal to refine before implementation.
 
-48. Application users
+### 48. Application users
 
 Use existing Supabase auth.users.
 
@@ -1527,7 +1529,7 @@ Email remains managed by Supabase Auth.
 
 Do not directly expose the Auth users table.
 
-49. User profiles
+### 49. User profiles
 
 Suggested table: user_profiles
 
@@ -1541,7 +1543,7 @@ Fields:
 * created_at
 * updated_at
 
-50. YouTube account associations
+### 50. YouTube account associations
 
 Suggested table: youtube_accounts
 
@@ -1569,7 +1571,7 @@ The same public channel identity may be associated with multiple application use
 
 Do not enforce exclusive ownership based on an unverified association.
 
-51. External source playlists
+### 51. External source playlists
 
 Suggested table: youtube_source_playlists
 
@@ -1609,7 +1611,7 @@ For automatically discovered sources, derive the category label from the YouTube
 
 Do not rely on manual category naming.
 
-52. YouTube channels
+### 52. YouTube channels
 
 Suggested table: youtube_channels
 
@@ -1626,7 +1628,7 @@ Fields:
 
 Use this entity for creator metadata and associated YouTube identity metadata where appropriate.
 
-53. External playlist channel relationships
+### 53. External playlist channel relationships
 
 Suggested table: youtube_source_playlist_channels
 
@@ -1647,7 +1649,7 @@ Introduce staging tables or equivalent transactional mechanisms if necessary for
 
 Inactive source playlists must not contribute channels to active feeds.
 
-54. YouTube videos
+### 54. YouTube videos
 
 Suggested table: youtube_videos
 
@@ -1676,7 +1678,7 @@ Use appropriate indexes for:
 
 Do not store audiovisual files.
 
-55. User-specific video state
+### 55. User-specific video state
 
 Suggested table: user_video_state
 
@@ -1698,7 +1700,7 @@ Define consistent reset-to-unwatched semantics.
 
 Opened state must be independent of feed category and playlist membership.
 
-56. Internal playlists
+### 56. Internal playlists
 
 Suggested table: user_playlists
 
@@ -1721,7 +1723,7 @@ Create it idempotently.
 
 Do not allow accidental deletion of required system playlists.
 
-57. Internal playlist items
+### 57. Internal playlist items
 
 Suggested table: user_playlist_items
 
@@ -1741,7 +1743,7 @@ Prevent duplicate entries within the same playlist.
 
 Allow the same video to exist in different playlists.
 
-58. WebSub subscriptions
+### 58. WebSub subscriptions
 
 Suggested table: youtube_websub_subscriptions
 
@@ -1766,7 +1768,7 @@ Store signing secrets securely outside normal user-readable tables.
 
 This table is backend-only.
 
-59. Channel synchronization state
+### 59. Channel synchronization state
 
 Suggested table: youtube_channel_sync_state
 
@@ -1789,7 +1791,7 @@ Keep WebSub lifecycle state separate from reconciliation state.
 
 Handle rejected or obsolete pagination tokens safely.
 
-60. Durable jobs
+### 60. Durable jobs
 
 Use Supabase Queues or an appropriate database-backed job mechanism when justified.
 
@@ -1813,7 +1815,7 @@ Avoid unnecessarily complex job frameworks.
 
 Ensure interrupted work can recover.
 
-61. Relationship overview
+### 61. Relationship overview
 
 * Application user → many YouTube account associations.
 * YouTube account → many external source playlists.
@@ -1830,11 +1832,11 @@ Removing a user-owned relationship must not delete resources still required by o
 
 Preserve user-owned internal playlists and opened-state information when external sources are removed, subject to applicable data retention requirements.
 
-⸻
+---
 
-PART XII — BACKEND SERVICES
+## PART XII — BACKEND SERVICES
 
-62. Suggested Supabase Edge Functions
+### 62. Suggested Supabase Edge Functions
 
 These are logical responsibilities, not necessarily separate deployments.
 
@@ -1907,7 +1909,7 @@ process-jobs
 
 Keep backend-only functions appropriately authenticated.
 
-63. Supabase Cron
+### 63. Supabase Cron
 
 Suggested schedules:
 
@@ -1925,7 +1927,7 @@ Avoid creating a separate Cron job for each account, playlist or channel.
 
 Avoid assuming Edge Functions can execute indefinitely.
 
-64. Feed query
+### 64. Feed query
 
 Create an efficient authenticated database query, RPC function or appropriate server endpoint.
 
@@ -1948,7 +1950,7 @@ Do not retrieve entire database tables into frontend memory.
 
 Avoid N+1 queries.
 
-65. Realtime
+### 65. Realtime
 
 Supabase Realtime may notify the application when relevant videos arrive.
 
@@ -1962,11 +1964,11 @@ Avoid subscribing all clients to unrestricted global changes.
 
 A New Videos Available banner may be preferable to inserting cards while the user is reading older content.
 
-⸻
+---
 
-PART XIII — SECURITY AND COMPLIANCE
+## PART XIII — SECURITY AND COMPLIANCE
 
-66. Row Level Security
+### 66. Row Level Security
 
 Enable RLS on relevant exposed tables.
 
@@ -1999,7 +2001,7 @@ For security-definer database functions:
 * Restrict execution permissions.
 * Test cross-user access attempts.
 
-67. Secrets
+### 67. Secrets
 
 Potential frontend-safe variables:
 
@@ -2020,7 +2022,7 @@ Do not commit credentials.
 
 Provide .env.example.
 
-68. Input validation
+### 68. Input validation
 
 Validate:
 
@@ -2046,7 +2048,7 @@ Use parameterized database queries.
 
 Do not log secrets or unnecessary personal data.
 
-69. YouTube policies
+### 69. YouTube policies
 
 Review current official YouTube API Services Terms of Service and Developer Policies before finalizing implementation and before public distribution.
 
@@ -2094,7 +2096,7 @@ Older saved videos may still require metadata validation.
 
 Do not indefinitely retain unavailable or expired metadata without justification.
 
-70. Privacy
+### 70. Privacy
 
 Treat the following as private application-user data:
 
@@ -2114,11 +2116,11 @@ Provide appropriate privacy disclosures, terms, account deletion and data deleti
 
 Review applicable GDPR and other privacy requirements.
 
-⸻
+---
 
-PART XIV — FUTURE FUNCTIONALITY
+## PART XIV — FUTURE FUNCTIONALITY
 
-71. Future Google OAuth
+### 71. Future Google OAuth
 
 Do not implement Google OAuth initially.
 
@@ -2132,7 +2134,7 @@ Potential future functionality:
 
 Do not promise access to actual YouTube watch history unless an appropriate official API becomes available.
 
-72. Native push notifications
+### 72. Native push notifications
 
 Potential future functionality:
 
@@ -2147,7 +2149,7 @@ Device push notifications are a separate system.
 
 Do not confuse the two.
 
-73. Additional filters
+### 73. Additional filters
 
 Potential future functionality:
 
@@ -2162,7 +2164,7 @@ Do not assume duration alone accurately identifies YouTube Shorts.
 
 Verify supported classification methods.
 
-74. Advanced organization
+### 74. Advanced organization
 
 Possible future additions:
 
@@ -2180,7 +2182,7 @@ Use the generic internal playlist foundation.
 
 Do not create speculative tables for every possible future feature.
 
-75. Local media and downloads
+### 75. Local media and downloads
 
 I may eventually want client-side media download and offline organization functionality.
 
@@ -2199,11 +2201,11 @@ Potential compliant future features:
 
 These features are outside initial scope.
 
-⸻
+---
 
-PART XV — PERFORMANCE AND RELIABILITY
+## PART XV — PERFORMANCE AND RELIABILITY
 
-76. Frontend performance
+### 76. Frontend performance
 
 Use:
 
@@ -2223,7 +2225,7 @@ Do not fetch all historical videos into memory.
 
 Do not block the entire interface on slow external synchronization.
 
-77. Backend performance
+### 77. Backend performance
 
 Use:
 
@@ -2247,7 +2249,7 @@ Avoid:
 * Duplicate metadata.
 * Unbounded background execution.
 
-78. Failure handling
+### 78. Failure handling
 
 Design for:
 
@@ -2273,7 +2275,7 @@ Design for:
 
 Never wipe a valid feed solely because a temporary synchronization attempt failed.
 
-79. Observability
+### 79. Observability
 
 Track operational metrics such as:
 
@@ -2296,11 +2298,11 @@ Avoid unnecessary personal data in logs.
 
 Do not introduce creator analytics that conflict with YouTube policies.
 
-⸻
+---
 
-PART XVI — TESTING
+## PART XVI — TESTING
 
-80. Engineering standards
+### 80. Engineering standards
 
 Use:
 
@@ -2315,7 +2317,7 @@ Use:
 
 Avoid premature microservices, duplicated platform logic and unverified external API assumptions.
 
-81. Unit tests
+### 81. Unit tests
 
 Test:
 
@@ -2340,7 +2342,7 @@ Test:
 * Retry calculations.
 * Reconciliation watermarks.
 
-82. Database tests
+### 82. Database tests
 
 Test:
 
@@ -2360,7 +2362,7 @@ Test:
 * Playlist deletion.
 * Shared resource preservation.
 
-83. Backend integration tests
+### 83. Backend integration tests
 
 Test:
 
@@ -2392,7 +2394,7 @@ Test:
 * Quota exhaustion.
 * Interrupted historical backfill.
 
-84. Frontend tests
+### 84. Frontend tests
 
 Test:
 
@@ -2421,7 +2423,7 @@ Verify the actual native build separately when an iOS execution environment beco
 
 Do not claim native visual verification based solely on browser tests.
 
-85. Continuous integration
+### 85. Continuous integration
 
 Configure appropriate checks for:
 
@@ -2437,11 +2439,11 @@ Configure appropriate checks for:
 
 The repository should remain buildable after each implementation phase.
 
-⸻
+---
 
-PART XVII — CLOUD DEVELOPMENT AND DEPLOYMENT
+## PART XVII — CLOUD DEVELOPMENT AND DEPLOYMENT
 
-86. GitHub and Codex Cloud
+### 86. GitHub and Codex Cloud
 
 All development will take place through GitHub and Codex Cloud.
 
@@ -2453,7 +2455,7 @@ Preserve existing useful work.
 
 Do not assume I can run commands locally.
 
-87. Supabase setup
+### 87. Supabase setup
 
 Provide mobile-browser-compatible instructions for:
 
@@ -2474,7 +2476,7 @@ Automate safe deployment steps when your environment and permissions support the
 
 Otherwise, provide precise instructions.
 
-88. Google Cloud setup
+### 88. Google Cloud setup
 
 Provide instructions for:
 
@@ -2490,7 +2492,7 @@ Do not require a Google OAuth consent screen for initial public-data integration
 
 Application users should not need their own Google Cloud projects.
 
-89. Web deployment
+### 89. Web deployment
 
 Deploy the web application through an appropriate hosting service supporting Expo web output.
 
@@ -2510,7 +2512,7 @@ The deployed browser application must use Material UI presentation.
 
 Verify direct navigation to supported routes.
 
-90. Native iOS deployment
+### 90. Native iOS deployment
 
 Use Expo Application Services for cloud-based builds where appropriate.
 
@@ -2534,11 +2536,11 @@ Explain unavoidable external account or payment requirements.
 
 Do not promise distribution without the necessary credentials and enrollment.
 
-⸻
+---
 
-PART XVIII — IMPLEMENTATION ROADMAP
+## PART XVIII — IMPLEMENTATION ROADMAP
 
-91. Phase 0 — Foundation
+### 91. Phase 0 — Foundation
 
 * Inspect repository.
 * Initialize Expo TypeScript application if needed.
@@ -2555,7 +2557,7 @@ PART XVIII — IMPLEMENTATION ROADMAP
 
 Deliverable: Working cross-platform application shell.
 
-92. Phase 1 — Supabase and authentication
+### 92. Phase 1 — Supabase and authentication
 
 * Establish Supabase integration.
 * Create initial migrations.
@@ -2569,7 +2571,7 @@ Deliverable: Working cross-platform application shell.
 
 Deliverable: Secure authenticated application foundation.
 
-93. Phase 2 — YouTube identity and automatic source discovery
+### 93. Phase 2 — YouTube identity and automatic source discovery
 
 * Implement server-side YouTube Data API integration.
 * Resolve handles and channel URLs.
@@ -2588,7 +2590,7 @@ Deliverable: Secure authenticated application foundation.
 
 Deliverable: Create playlists on YouTube and have them automatically appear as feed categories in the application.
 
-94. Phase 3 — Personalized feed
+### 94. Phase 3 — Personalized feed
 
 * Implement video metadata storage.
 * Implement authenticated feed query.
@@ -2605,7 +2607,7 @@ Deliverable: Create playlists on YouTube and have them automatically appear as f
 
 Deliverable: Functional personalized chronological feed.
 
-95. Phase 4 — WebSub and reliable synchronization
+### 95. Phase 4 — WebSub and reliable synchronization
 
 * Deploy public webhook.
 * Implement subscription registration.
@@ -2621,7 +2623,7 @@ Deliverable: Functional personalized chronological feed.
 
 Deliverable: Automatically maintained feeds and reliable recovery.
 
-96. Phase 5 — Library
+### 96. Phase 5 — Library
 
 * Implement Watch Later.
 * Implement quick-save actions.
@@ -2633,7 +2635,7 @@ Deliverable: Automatically maintained feeds and reliable recovery.
 
 Deliverable: Complete personal video organization functionality.
 
-97. Phase 6 — Production readiness
+### 97. Phase 6 — Production readiness
 
 * Complete metadata freshness enforcement.
 * Review YouTube policy compliance.
@@ -2651,11 +2653,11 @@ Deliverable: Complete personal video organization functionality.
 
 Deliverable: Reliable application for private testing and subsequent compliance-reviewed distribution.
 
-⸻
+---
 
-PART XIX — ACCEPTANCE CRITERIA
+## PART XIX — ACCEPTANCE CRITERIA
 
-98. Initial required features
+### 98. Initial required features
 
 The initial functional release must support:
 
@@ -2695,7 +2697,7 @@ The initial functional release must support:
 * Automated tests.
 * Deployment documentation.
 
-99. Core acceptance scenario
+### 99. Core acceptance scenario
 
 The following complete workflow should eventually work:
 
@@ -2742,7 +2744,7 @@ The following complete workflow should eventually work:
 41. Opened state and internal playlists synchronize across iOS and web.
 42. Another authenticated user cannot access their private configuration or history.
 
-100. Additional acceptance requirements
+### 100. Additional acceptance requirements
 
 * The user must not manually register each matching public source playlist.
 * Creating a matching playlist in YouTube must be sufficient for automatic discovery.
@@ -2762,7 +2764,7 @@ The following complete workflow should eventually work:
 * Web presentation must use MUI.
 * The application must remain usable during temporary synchronization failures.
 
-101. Explicitly outside initial scope
+### 101. Explicitly outside initial scope
 
 Do not initially implement:
 
@@ -2788,9 +2790,9 @@ Do not initially implement:
 
 Preserve reasonable extensibility.
 
-⸻
+---
 
-PART XX — OFFICIAL REFERENCES
+## PART XX — OFFICIAL REFERENCES
 
 Use current official documentation.
 
@@ -2843,11 +2845,11 @@ YouTube policies
 
 Verify current external service behavior rather than relying exclusively on this handoff.
 
-⸻
+---
 
-PART XXI — COLLABORATION AND FIRST TASK
+## PART XXI — COLLABORATION AND FIRST TASK
 
-102. Collaboration preferences
+### 102. Collaboration preferences
 
 Act as a proactive engineering partner.
 
@@ -2872,7 +2874,7 @@ Distinguish between implemented, tested, partially implemented, blocked, planned
 
 Maintain a running roadmap.
 
-103. Your first task
+### 103. Your first task
 
 Begin by inspecting the connected repository.
 
@@ -2899,7 +2901,7 @@ Do not stop at describing implementation steps if you can actually perform the r
 
 Proceed with the foundational implementation.
 
-104. Final product summary
+### 104. Final product summary
 
 I want to manage which creators I follow entirely through YouTube.
 
