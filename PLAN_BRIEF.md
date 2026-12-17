@@ -2,6 +2,8 @@
 
 Build a personal, chronological YouTube feed. I choose which creators to follow by organizing playlists in the official YouTube app. Only Feed discovers those playlists, follows the creators they represent, and opens videos in YouTube for playback. It works independently of my YouTube subscriptions and recommendations.
 
+The first release targets native iOS. Desktop and mobile web are future targets.
+
 ## YouTube playlists become feed categories
 
 Sign in to Only Feed with an email verification code. During setup, enter your YouTube handle (such as **@yourname**) or paste your channel link so Only Feed knows where to look for the public playlists you manage. Confirm the channel once, then keep managing your playlists in YouTube. You can add other channels you use to manage playlists. A channel ID also works. This setup uses public YouTube information. Google OAuth can come later if we need private playlist access.
@@ -19,7 +21,7 @@ Adding one video to a source playlist means following its actual uploader. The c
 
 ## Technology decisions
 
-- **Expo, React Native, and strict TypeScript** with a single **Expo Router** route map for iOS and web. Share domain logic, hooks, and data access. Use native iOS navigation and system Liquid Glass where supported, and **Material UI** for desktop and mobile web.
+- **Expo, React Native, strict TypeScript, and Expo Router** for iOS. Use native navigation and system Liquid Glass where supported. Keep routes, domain logic, hooks, and data access reusable so a future web interface can use them with **Material UI**.
 - **Redux Toolkit** for shared client state and **RTK Query** for server requests, mutations, and caching. Design Expo Router and Redux coordination when implementing the first routed screens.
 - **Supabase** for passwordless email codes, PostgreSQL, Edge Functions, and scheduled work. Start with multi-user isolation through Row Level Security. Store the YouTube Data API key only in the backend.
 
@@ -31,8 +33,8 @@ Poll for playlist changes. Use WebSub for timely uploads, renew subscriptions, a
 
 ## Delivery
 
-1. Build the Feed, Library, and Settings shell for native iOS and responsive web. Set up strict TypeScript and automated checks.
+1. Build the native iOS shell for Feed, Library, and Settings. Set up strict TypeScript and automated checks, and verify navigation on iOS.
 2. Add email sign-in, user isolation, and one complete workflow from YouTube association through automatic category discovery to a usable feed.
-3. Add reliable scheduled sync and WebSub, then finish Watch Later, custom playlists, and deployment. Verify isolation, sync recovery, and navigation on supported platforms.
+3. Add reliable scheduled sync and WebSub, then finish Watch Later, custom playlists, and iOS distribution. Verify user isolation and sync recovery.
 
 Develop in Codex Cloud and review changes through GitHub PRs. Assume I work from an iPhone. Give me mobile-browser instructions when external accounts need setup, and use Expo Application Services for iOS builds. Document setup and operational details as they become relevant.

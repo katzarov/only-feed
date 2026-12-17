@@ -4,7 +4,7 @@
 
 You are my principal software engineer, technical architect and development partner.
 
-Build a production-quality, extensible, cross-platform application based on the requirements below.
+Build a production-quality native iOS application based on the requirements below. Keep the shared architecture ready for desktop and mobile web as a later phase.
 
 These requirements have been discussed extensively in a separate ChatGPT conversation. This document transfers that context into Codex and supersedes any previous project handoff.
 
@@ -76,7 +76,7 @@ Core principles
 * Reliable recovery from missed events.
 * Cross-device synchronization.
 * Native-feeling iOS experience.
-* Proper desktop and mobile web experiences.
+* A foundation for future desktop and mobile web experiences.
 * Maximum reuse of business logic.
 * Efficient API usage.
 * Low infrastructure costs.
@@ -403,7 +403,7 @@ Use:
 * React.
 * TypeScript with strict type checking.
 * Expo Router.
-* Material UI (MUI) for web-specific presentation.
+* Material UI (MUI) for the future web presentation.
 * Redux Toolkit for shared client state.
 * RTK Query for server-state queries, mutations, caching and invalidation.
 
@@ -448,17 +448,7 @@ Commit a dependency lockfile.
 
 ### 16. Supported platforms
 
-Initial platform requirements:
-
-1. Native iOS.
-2. Desktop web browsers.
-3. Mobile web browsers.
-
-Android may be supported later.
-
-Avoid decisions that unnecessarily prevent Android support.
-
-Cross-platform architecture is a day-one requirement.
+The initial release targets native iOS. Desktop and mobile web are planned for a later phase. Keep Expo Router routes, TypeScript logic, and data access reusable from day one. Android may be supported later.
 
 ### 17. Shared logic and platform-specific views
 
@@ -518,7 +508,7 @@ Do not manually recreate Liquid Glass if native navigation provides the appearan
 
 Provide appropriate fallbacks on older supported iOS versions.
 
-Web presentation
+Future web presentation
 
 Use Material UI components.
 
@@ -750,7 +740,7 @@ Use three primary navigation destinations:
 
 On iOS, use native bottom tabs with system Liquid Glass appearance on compatible devices.
 
-On desktop web, use Material UI navigation suitable for larger screens.
+When the web app is added, use Material UI navigation suitable for larger screens.
 
 Do not add a separate Search tab initially.
 
@@ -806,7 +796,7 @@ Native layout
 
 Use a clean vertical feed and efficient virtualized lists.
 
-Web layout
+Future web layout
 
 Use a responsive Material UI video grid or list.
 
@@ -855,7 +845,7 @@ On native iOS:
 * Open the official YouTube application when the operating system supports that link association.
 * Fall back to the browser.
 
-On web:
+For the future web app:
 
 * Use appropriate user-initiated browser navigation.
 * Preserve application state.
@@ -2416,10 +2406,9 @@ Test:
 * Resetting watched status.
 * Manual synchronization.
 * Synchronization progress and failures.
-* Native and web presentation separation.
 * Sign out.
 
-Use browser automation for web where practical.
+When the web app is added, test platform presentation separation and use browser automation where practical.
 
 Verify the actual native build separately when an iOS execution environment becomes available.
 
@@ -2435,7 +2424,7 @@ Configure appropriate checks for:
 * Formatting.
 * Unit tests.
 * Backend tests.
-* Web builds.
+* Web builds once the web app is added.
 * Migration validation.
 * Native compatibility where feasible.
 
@@ -2494,7 +2483,7 @@ Do not require a Google OAuth consent screen for initial public-data integration
 
 Application users should not need their own Google Cloud projects.
 
-### 89. Web deployment
+### 89. Future web deployment
 
 Deploy the web application through an appropriate hosting service supporting Expo web output.
 
@@ -2551,14 +2540,13 @@ Do not promise distribution without the necessary credentials and enrollment.
 * Establish project directories.
 * Establish shared logic architecture.
 * Set up the shared Redux Toolkit store and RTK Query.
-* Establish native and web presentation separation.
-* Integrate Material UI for web.
+* Keep routes and shared logic separate from native presentation so web can reuse them later.
 * Establish native navigation.
 * Create Feed, Library and Settings shell.
 * Create documentation.
 * Configure automated checks.
 
-Deliverable: Working cross-platform application shell.
+Deliverable: Working native iOS application shell.
 
 ### 92. Phase 1 — Supabase and authentication
 
@@ -2602,7 +2590,6 @@ Deliverable: Create playlists on YouTube and have them automatically appear as f
 * Implement cursor pagination.
 * Implement chronological ordering.
 * Implement native video cards.
-* Implement Material UI web cards.
 * Implement channel filters.
 * Implement opened-state tracking.
 * Implement official YouTube link opening.
@@ -2634,7 +2621,7 @@ Deliverable: Automatically maintained feeds and reliable recovery.
 * Implement playlist editing and deletion.
 * Implement ordering.
 * Implement opened-history views.
-* Implement native and web Library screens.
+* Implement the native iOS Library screens.
 
 Deliverable: Complete personal video organization functionality.
 
@@ -2651,7 +2638,6 @@ Deliverable: Complete personal video organization functionality.
 * Complete privacy documentation.
 * Review accessibility.
 * Review performance.
-* Deploy web.
 * Prepare iOS cloud builds.
 
 Deliverable: Reliable application for private testing and subsequent compliance-reviewed distribution.
@@ -2665,8 +2651,7 @@ Deliverable: Reliable application for private testing and subsequent compliance-
 The initial functional release must support:
 
 * Passwordless email authentication.
-* Native iOS architecture.
-* Material UI desktop and mobile web.
+* Native iOS experience.
 * Shared TypeScript business logic.
 * Feed, Library and Settings navigation.
 * Multiple associated YouTube identities.
@@ -2744,7 +2729,7 @@ The following complete workflow should eventually work:
 38. The category is deactivated unless separately linked manually.
 39. Channels followed through other categories remain active.
 40. User creates a custom internal playlist.
-41. Opened state and internal playlists synchronize across iOS and web.
+41. Opened state and internal playlists are available when the user signs into the same account on another iOS device.
 42. Another authenticated user cannot access their private configuration or history.
 
 ### 100. Additional acceptance requirements
@@ -2764,13 +2749,13 @@ The following complete workflow should eventually work:
 * Normal pagination must read cached database records.
 * The YouTube API key must never be exposed in frontend code.
 * Native presentation must not depend on MUI.
-* Web presentation must use MUI.
 * The application must remain usable during temporary synchronization failures.
 
 ### 101. Explicitly outside initial scope
 
 Do not initially implement:
 
+* Desktop or mobile web presentation and deployment.
 * Google OAuth.
 * Private YouTube playlist access.
 * Importing every ordinary YouTube subscription.
@@ -2887,7 +2872,7 @@ Then:
 1. Create or update permanent project documentation using this handoff.
 2. Review the architecture for technical feasibility, security, policy compliance and compatibility.
 3. Identify material architectural issues.
-4. Verify current Expo, Supabase, MUI and YouTube integration requirements.
+4. Verify current Expo, Supabase and YouTube integration requirements for the iOS release.
 5. Refine the proposed database schema.
 6. Produce a practical phased implementation plan.
 7. Initialize the Expo application if required.
@@ -2933,7 +2918,7 @@ Watch Later and custom video playlists are managed within our own application.
 
 The backend is Supabase.
 
-The frontend is Expo and TypeScript, using native iOS presentation and Liquid Glass navigation on supported devices, and Material UI on the web.
+The frontend uses Expo and TypeScript, with native iOS presentation and Liquid Glass navigation on supported devices. Future desktop and mobile web views will use Material UI.
 
 Business logic is shared across platforms.
 
