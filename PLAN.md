@@ -631,7 +631,7 @@ Create a user profile or settings table only for application-specific fields.
 
 ### 20. Associated YouTube identities
 
-I want to persistently associate my application account with my YouTube identity.
+During setup, I enter the handle or channel link for my YouTube channel so Only Feed knows where to look for the public playlists I manage. I confirm the channel once and continue managing my playlists in YouTube.
 
 I do not want to store only playlist URLs.
 
@@ -702,9 +702,9 @@ The intended onboarding flow is:
 
 1. User signs in through email verification.
 2. Application explains the curated-feed concept.
-3. User supplies their YouTube handle or channel URL.
-4. Backend resolves their YouTube identity.
-5. User confirms the association.
+3. User enters the handle or channel link for the YouTube channel where they manage their playlists.
+4. Backend finds the channel and its permanent YouTube channel ID.
+5. User confirms that Only Feed found the right channel.
 6. Application proposes the default Feed: prefix.
 7. User may customize the prefix.
 8. Backend discovers matching public YouTube playlists.

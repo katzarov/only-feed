@@ -4,7 +4,7 @@ Build a personal, chronological YouTube feed. I choose which creators to follow 
 
 ## YouTube playlists become feed categories
 
-Sign in with an email verification code, then associate one or more YouTube channels by handle, URL, or channel ID. Confirm the resolved channel before saving it. The association uses public metadata and is unverified. Supabase owns app authentication. Google OAuth can come later if we need private playlist access.
+Sign in to Only Feed with an email verification code. During setup, enter your YouTube handle (such as **@yourname**) or paste your channel link so Only Feed knows where to look for the public playlists you manage. Confirm the channel once, then keep managing your playlists in YouTube. You can add other channels you use to manage playlists. A channel ID also works. This setup uses public YouTube information. Google OAuth can come later if we need private playlist access.
 
 Automatically discover public playlists with a configurable prefix per YouTube identity. The default is **Feed:**, so **Feed: Technology** becomes **Technology**. Match the prefix case-insensitively and use the YouTube playlist ID to preserve category identity across renames. A category drops out of automatic discovery when its playlist disappears, becomes nonpublic, or loses the prefix. Allow manual linking of public or unlisted playlists by URL. An explicit manual link can remain active independently of prefix matching.
 
